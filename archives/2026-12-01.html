@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bob's Briefing — December 1, 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #16161f; --border: #1e1e2e; --border-accent: #2a2a3a;
+    --text-primary: #e8e8ed; --text-secondary: #9898a8; --text-muted: #6a6a7a; --accent-blue: #6366f1; --accent-blue-dim: rgba(99, 102, 241, 0.15);
+    --accent-purple: #a855f7; --accent-purple-dim: rgba(168, 85, 247, 0.12); --accent-emerald: #10b981; --accent-emerald-dim: rgba(16, 182, 129, 0.12);
+    --accent-amber: #f59e0b; --accent-amber-dim: rgba(245, 158, 11, 0.12); --accent-rose: #f43f5e; --accent-rose-dim: rgba(244, 63, 94, 0.12);
+    --accent-cyan: #06b6d4; --accent-cyan-dim: rgba(6, 182, 212, 0.12); --gradient-hero: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+    --radius: 12px; --radius-lg: 16px;
+  }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; background: var(--bg-primary); color: var(--text-primary); line-height: 1.6; }
+  .container { max-width: 640px; margin: 0 auto; }
+  .hero { position: relative; padding: 48px 24px 40px; background: var(--bg-secondary); border-bottom: 1px solid var(--border); overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -60%; left: -20%; width: 140%; height: 200%; background: radial-gradient(ellipse at 30% 20%, rgba(99, 102, 241, 0.12) 0%, transparent 60%), radial-gradient(ellipse at 70% 60%, rgba(168, 85, 247, 0.08) 0%, transparent 50%); pointer-events: none; }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent-blue); margin-bottom: 16px; }
+  .hero-eyebrow .dot { width: 6px; height: 6px; background: var(--accent-emerald); border-radius: 50%; }
+  .hero h1 { font-size: 28px; font-weight: 800; line-height: 1.15; letter-spacing: -0.5px; margin-bottom: 8px; background: var(--gradient-hero); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero-greeting { font-size: 16px; color: var(--text-secondary); font-weight: 400; }
+  .hero-date { display: flex; align-items: center; gap: 8px; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-muted); font-weight: 500; }
+  .hero-stats { display: flex; gap: 20px; margin-top: 16px; flex-wrap: wrap; }
+  .hero-stat { font-size: 12px; color: var(--text-muted); }
+  .hero-stat strong { color: var(--text-secondary); font-weight: 600; }
+  .section { padding: 32px 24px; border-bottom: 1px solid var(--border); }
+  .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; }
+  .section-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+  .section-title { font-size: 13px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--text-secondary); }
+  .story-card, .reading-link { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+  .story-card { padding: 20px; margin-bottom: 16px; }
+  .story-tag { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 100px; font-size: 11px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 12px; }
+  .tag-breaking { background: var(--accent-rose-dim); color: var(--accent-rose); }
+  .tag-funding { background: var(--accent-emerald-dim); color: var(--accent-emerald); }
+  .tag-regulation { background: var(--accent-amber-dim); color: var(--accent-amber); }
+  .tag-product { background: var(--accent-blue-dim); color: var(--accent-blue); }
+  .tag-research { background: var(--accent-purple-dim); color: var(--accent-purple); }
+  .tag-industry { background: var(--accent-cyan-dim); color: var(--accent-cyan); }
+  .tag-security { background: rgba(239, 68, 68, 0.12); color: #ef4444; }
+  .tag-acquisition { background: rgba(236, 72, 153, 0.12); color: #ec4899; }
+  .story-title { font-size: 18px; font-weight: 700; line-height: 1.3; letter-spacing: -0.3px; margin-bottom: 10px; color: var(--text-primary); }
+  .story-summary, .aspire-corner-text, .bite-desc { font-size: 14px; line-height: 1.65; color: var(--text-secondary); }
+  .story-source, .bite-link { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--text-muted); text-decoration: none; font-weight: 500; margin-top: 12px; }
+  a { color: inherit; text-decoration: none; }
+  .number-strip { display: flex; gap: 12px; padding: 20px 0; overflow-x: auto; scrollbar-width: none; }
+  .number-strip::-webkit-scrollbar { display: none; }
+  .number-pill { flex-shrink: 0; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 18px; min-width: 140px; text-align: center; }
+  .number-pill-value { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; background: var(--gradient-hero); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 4px; }
+  .number-pill-label { font-size: 11px; color: var(--text-muted); font-weight: 500; }
+  .section-divider { height: 1px; background: linear-gradient(90deg, transparent 0%, var(--border-accent) 50%, transparent 100%); }
+  .aspire-corner { background: linear-gradient(135deg, rgba(6, 182, 212, 0.06) 0%, rgba(99, 102, 241, 0.04) 100%); border: 1px solid rgba(6, 182, 212, 0.15); border-radius: var(--radius-lg); padding: 20px; margin-top: 14px; }
+  .aspire-corner-label { display: inline-flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent-cyan); margin-bottom: 10px; }
+  .bite { display: flex; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--border); }
+  .bite:last-child { border-bottom: none; }
+  .bite-bullet { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; margin-top: 2px; }
+  .bite-title { font-size: 15px; font-weight: 600; line-height: 1.35; margin-bottom: 4px; color: var(--text-primary); }
+  .reading-link { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; margin-bottom: 10px; gap: 12px; }
+  .reading-link-text { font-size: 14px; font-weight: 500; color: var(--text-primary); }
+  .reading-link-source { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .footer { padding: 40px 24px; text-align: center; background: var(--bg-secondary); }
+  .footer-text { font-size: 13px; color: var(--text-muted); font-weight: 500; margin-bottom: 4px; }
+  .footer-sub { font-size: 12px; color: var(--text-muted); opacity: 0.65; }
+  @media (max-width: 480px) { .hero { padding: 36px 20px 32px; } .hero h1 { font-size: 24px; } .section { padding: 28px 20px; } .story-title { font-size: 16px; } .story-card { padding: 16px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow"><span class="dot"></span>Bob's Briefing</div>
+      <h1>Your Daily AI Intelligence</h1>
+      <p class="hero-greeting">Good Tuesday morning, Rachiket. Anthropic hits the brakes on its own roadmap while lobbying against the frontier, OpenAI and Apple's trade-secrets fight gets a new filing, and Jensen Huang heads to Congress this week as Nvidia tightens chip-export controls.</p>
+      <div class="hero-date"><span>📅</span><span>Tuesday, December 1, 2026 (SGT) · Issue #172</span></div>
+      <div class="hero-stats">
+        <span class="hero-stat"><strong>5</strong> core stories</span>
+        <span class="hero-stat"><strong>4 min</strong> read</span>
+        <span class="hero-stat"><strong>RSS</strong> sourced</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" style="padding-bottom: 20px;">
+    <div class="number-strip">
+      <div class="number-pill"><div class="number-pill-value">6 wks</div><div class="number-pill-label">Anthropic's self-imposed pretraining delay</div></div>
+      <div class="number-pill"><div class="number-pill-value">98%</div><div class="number-pill-label">LLM search cost cut DoorDash reported</div></div>
+      <div class="number-pill"><div class="number-pill-value">2</div><div class="number-pill-label">chambers of Congress Huang testifies before this week</div></div>
+      <div class="number-pill"><div class="number-pill-value">3</div><div class="number-pill-label">new compliance roles Nvidia is creating</div></div>
+      <div class="number-pill"><div class="number-pill-value">5</div><div class="number-pill-label">binding targets hit in GPT-6 protein-design tests</div></div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <section class="section">
+    <div class="section-header"><div class="section-icon" style="background: var(--accent-amber-dim);">⚖️</div><span class="section-title">Top Stories</span></div>
+
+    <div class="story-card">
+      <span class="story-tag tag-regulation">⚖️ Regulation · Frontier labs</span>
+      <h2 class="story-title">Anthropic delays its next model as Amodei calls for laws to slow the frontier</h2>
+      <p class="story-summary">Anthropic has pushed back pretraining on its next model by six weeks, and CEO Dario Amodei is publicly lobbying for legislation to slow frontier AI development — even as critics point to a leaked draft bill and argue the company's lobbying tells a different story than its public "go slow" messaging.</p>
+      <div class="aspire-corner">
+        <div class="aspire-corner-label">🏦 Aspire Relevance</div>
+        <div class="aspire-corner-text">Worth tracking as a live test of whether a major model vendor's public safety posture matches its lobbying behavior. If Anthropic is in Aspire's vendor stack, this is a prompt to ask directly about release-timeline governance and any regulatory positions it is pushing that could affect model access or terms.</div>
+      </div>
+      <a href="https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/" class="story-source" target="_blank" rel="noopener">Source → TechCrunch</a>
+    </div>
+
+    <div class="story-card">
+      <span class="story-tag tag-breaking">⚖️ Legal · OpenAI vs. Apple</span>
+      <h2 class="story-title">OpenAI countersues Apple for allegedly stealing trade secrets</h2>
+      <p class="story-summary">OpenAI has filed a countersuit in California claiming Apple obtained confidential OpenAI information through a former employee, days after Apple sued OpenAI over its own trade-secrets allegations — the dispute is now a two-way legal fight, not a single lawsuit.</p>
+      <div class="aspire-corner">
+        <div class="aspire-corner-label">🏦 Aspire Relevance</div>
+        <div class="aspire-corner-text">Continues last week's vendor-risk watch item: any fintech embedding an AI assistant tied to either company's ecosystem should keep an eye on discovery in this case, since it may surface how these vendors actually treat partner and competitor data internally.</div>
+      </div>
+      <a href="https://www.theverge.com/ai-artificial-intelligence/1046922/openai-apple-trade-secrets-countersuit" class="story-source" target="_blank" rel="noopener">Source → The Verge</a>
+    </div>
+
+    <div class="story-card">
+      <span class="story-tag tag-security">🔐 Security · Export controls</span>
+      <h2 class="story-title">Nvidia tightens chip-export controls as Huang heads to Congress</h2>
+      <p class="story-summary">Nvidia is creating a Chief Compliance Officer and new tracking requirements to curb smuggling of advanced AI chips, as Jensen Huang and general counsel Tim Teter prepare to testify before both houses of Congress this week — timed closely with a report that Nvidia AI servers shipped to Malaysia turned up in China.</p>
+      <div class="aspire-corner">
+        <div class="aspire-corner-label">🏦 Aspire Relevance</div>
+        <div class="aspire-corner-text">A reminder to re-check any cloud/compute vendor's chip-provenance and sanctions-compliance attestations. If Aspire relies on GPU capacity indirectly through a reseller or regional cloud, this week's hearings are worth monitoring for any new disclosure obligations that could flow down the supply chain.</div>
+      </div>
+      <a href="https://techcrunch.com/2026/11/30/nvidia-tightens-chip-controls-with-new-hires-and-tracking-requirements/" class="story-source" target="_blank" rel="noopener">Source → TechCrunch</a>
+    </div>
+
+    <div class="story-card">
+      <span class="story-tag tag-regulation">🏛️ Regulation · AI training</span>
+      <h2 class="story-title">Google backtracks on controversial AI training policy</h2>
+      <p class="story-summary">Google has reversed a disputed policy on how it trains AI models, following pushback from consumer advocates and a law firm investigation — another sign that public and regulatory pressure is actively shaping how major labs handle training data in real time, not just in retrospect.</p>
+      <div class="aspire-corner">
+        <div class="aspire-corner-label">🏦 Aspire Relevance</div>
+        <div class="aspire-corner-text">Useful precedent for Aspire's own data-governance reviews of AI vendors: policy terms you accepted at onboarding can change, sometimes under external pressure. Worth a periodic re-check of any vendor's current training-data policy rather than assuming the original terms still hold.</div>
+      </div>
+      <a href="https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/" class="story-source" target="_blank" rel="noopener">Source → TechCrunch</a>
+    </div>
+
+    <div class="story-card">
+      <span class="story-tag tag-product">📰 Product · Content licensing</span>
+      <h2 class="story-title">Apple strikes deals with news publishers to make Siri AI more useful</h2>
+      <p class="story-summary">Apple has signed commercial partnerships with major news publishers including AP, CNN and BBC to feed Siri's AI responses with licensed, up-to-date content — following Meta, Anthropic and OpenAI in moving from scraped data toward paid licensing deals with publishers.</p>
+      <div class="aspire-corner">
+        <div class="aspire-corner-label">🏦 Aspire Relevance</div>
+        <div class="aspire-corner-text">A proof point that content licensing, not scraping, is becoming the default compliance posture for consumer AI assistants. If Aspire ever uses AI-generated market or news commentary in client-facing material, favor vendors who can show licensed sourcing over ones relying on unlicensed scraping.</div>
+      </div>
+      <a href="https://techcrunch.com/2026/11/30/apple-strikes-deals-with-news-publishers-to-make-siri-ai-more-useful/" class="story-source" target="_blank" rel="noopener">Source → TechCrunch</a>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <section class="section">
+    <div class="section-header"><div class="section-icon" style="background: var(--accent-blue-dim);">⚡</div><span class="section-title">Quick Bites</span></div>
+    <div class="bite">
+      <div class="bite-bullet" style="background: var(--accent-emerald-dim);">💸</div>
+      <div>
+        <div class="bite-title">DoorDash cut LLM search costs 98% without losing accuracy</div>
+        <div class="bite-desc">An engineering deep-dive on the caching and routing techniques behind the savings. <a href="https://careersatdoordash.com/blog/how-doordash-reduced-llm-search-costs-by-98-without-losing-accuracy/" target="_blank" rel="noopener" style="color:var(--accent-cyan)">DoorDash Eng →</a></div>
+      </div>
+    </div>
+    <div class="bite">
+      <div class="bite-bullet" style="background: var(--accent-purple-dim);">🧪</div>
+      <div>
+        <div class="bite-title">Google and Molecule.one use AI to find a commercially relevant chemical reaction</div>
+        <div class="bite-desc">An early concrete case for AI-driven "automated laboratories" in materials and drug discovery. <a href="https://techcrunch.com/2026/11/30/new-ai-driven-chemistry-discovery-points-the-way-to-alien-science/" target="_blank" rel="noopener" style="color:var(--accent-cyan)">TechCrunch →</a></div>
+      </div>
+    </div>
+    <div class="bite">
+      <div class="bite-bullet" style="background: var(--accent-cyan-dim);">🎬</div>
+      <div>
+        <div class="bite-title">Netflix's GlowNet upconverts low-fidelity media to production-grade HDR</div>
+        <div class="bite-desc">A technical look at Netflix's ML pipeline for restoring old or low-quality footage. <a href="https://netflixtechblog.com/how-netflix-turns-low-fidelity-media-into-production-grade-hdr-with-glownet-a13b8b1ae8da" target="_blank" rel="noopener" style="color:var(--accent-cyan)">Netflix Tech Blog →</a></div>
+      </div>
+    </div>
+    <div class="bite">
+      <div class="bite-bullet" style="background: rgba(236,72,153,0.12);">🖥️</div>
+      <div>
+        <div class="bite-title">Amazon launches AI-powered Quick Docs, Sheets and Slides</div>
+        <div class="bite-desc">AWS's new office suite is a direct challenge to Microsoft 365 and Google Workspace. <a href="https://www.theverge.com/tech/1046293/amazon-aws-quick-workspace-apps-docs-sheets-slides" target="_blank" rel="noopener" style="color:var(--accent-cyan)">The Verge →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <section class="section">
+    <div class="section-header"><div class="section-icon" style="background: var(--accent-cyan-dim);">🏛️</div><span class="section-title">Aspire Governance Corner</span></div>
+    <div class="aspire-corner" style="margin-top:0;">
+      <div class="aspire-corner-label">📋 Suggested moves for this week</div>
+      <div class="aspire-corner-text">
+        <strong>1. Re-verify vendor training-data and licensing policies.</strong> Google's reversal and Apple's publisher deals both show training/sourcing policy is a moving target — add a periodic re-check to any AI vendor review rather than relying on onboarding-time terms.<br><br>
+        <strong>2. Watch this week's Nvidia Congressional testimony for compliance signals.</strong> New Chief Compliance Officer and tracking requirements may foreshadow disclosure obligations that flow down to resellers and cloud partners Aspire touches indirectly.<br><br>
+        <strong>3. Track the OpenAI–Apple discovery process as a vendor-behavior signal.</strong> Independent of who wins, court filings in this case may reveal how these platforms actually handle partner data — useful input for any AI-assistant vendor assessment.
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <section class="section">
+    <div class="section-header"><div class="section-icon" style="background: var(--accent-purple-dim);">📚</div><span class="section-title">Deep Dives</span></div>
+    <a href="https://openai.com/index/people-must-remain-in-control-of-the-future" class="reading-link" target="_blank" rel="noopener"><div><div class="reading-link-text">OpenAI's proposed starting point for shared AI safety standards</div><div class="reading-link-source">OpenAI</div></div><span>→</span></a>
+    <a href="https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities" class="reading-link" target="_blank" rel="noopener"><div><div class="reading-link-text">GPT-6 models show intrinsic protein-design capabilities</div><div class="reading-link-source">OpenAI</div></div><span>→</span></a>
+    <a href="https://openai.com/business/customer-stories/netomi-2026" class="reading-link" target="_blank" rel="noopener"><div><div class="reading-link-text">Netomi's Agentic Digital Experience Studio for enterprise brands</div><div class="reading-link-source">OpenAI</div></div><span>→</span></a>
+  </section>
+
+  <footer class="footer">
+    <div style="font-size:20px; margin-bottom:8px;">🫏🚀</div>
+    <div class="footer-text">Made for Rachiket, by Adam</div>
+    <div class="footer-sub">Daily signal, fewer gimmicks, more substance.</div>
+  </footer>
+</div>
+</body>
+</html>
