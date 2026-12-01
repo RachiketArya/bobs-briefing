@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bob's Briefing — December 2, 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #16161f; --border: #1e1e2e; --border-accent: #2a2a3a;
+    --text-primary: #e8e8ed; --text-secondary: #9898a8; --text-muted: #6a6a7a; --accent-blue: #6366f1; --accent-blue-dim: rgba(99, 102, 241, 0.15);
+    --accent-purple: #a855f7; --accent-purple-dim: rgba(168, 85, 247, 0.12); --accent-emerald: #10b981; --accent-emerald-dim: rgba(16, 182, 129, 0.12);
+    --accent-amber: #f59e0b; --accent-amber-dim: rgba(245, 158, 11, 0.12); --accent-rose: #f43f5e; --accent-rose-dim: rgba(244, 63, 94, 0.12);
+    --accent-cyan: #06b6d4; --accent-cyan-dim: rgba(6, 182, 212, 0.12); --gradient-hero: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+    --radius: 12px; --radius-lg: 16px;
+  }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; background: var(--bg-primary); color: var(--text-primary); line-height: 1.6; }
+  .container { max-width: 640px; margin: 0 auto; }
+  .hero { position: relative; padding: 48px 24px 40px; background: var(--bg-secondary); border-bottom: 1px solid var(--border); overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -60%; left: -20%; width: 140%; height: 200%; background: radial-gradient(ellipse at 30% 20%, rgba(99, 102, 241, 0.12) 0%, transparent 60%), radial-gradient(ellipse at 70% 60%, rgba(168, 85, 247, 0.08) 0%, transparent 50%); pointer-events: none; }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent-blue); margin-bottom: 16px; }
+  .hero-eyebrow .dot { width: 6px; height: 6px; background: var(--accent-emerald); border-radius: 50%; }
+  .hero h1 { font-size: 28px; font-weight: 800; line-height: 1.15; letter-spacing: -0.5px; margin-bottom: 8px; background: var(--gradient-hero); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero-greeting { font-size: 16px; color: var(--text-secondary); font-weight: 400; }
+  .hero-date { display: flex; align-items: center; gap: 8px; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-muted); font-weight: 500; }
+  .hero-stats { display: flex; gap: 20px; margin-top: 16px; flex-wrap: wrap; }
+  .hero-stat { font-size: 12px; color: var(--text-muted); }
+  .hero-stat strong { color: var(--text-secondary); font-weight: 600; }
+  .section { padding: 32px 24px; border-bottom: 1px solid var(--border); }
+  .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; }
+  .section-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+  .section-title { font-size: 13px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--text-secondary); }
+  .story-card, .reading-link { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+  .story-card { padding: 20px; margin-bottom: 16px; }
+  .story-tag { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 100px; font-size: 11px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 12px; }
+  .tag-breaking { background: var(--accent-rose-dim); color: var(--accent-rose); }
+  .tag-funding { background: var(--accent-emerald-dim); color: var(--accent-emerald); }
+  .tag-regulation { background: var(--accent-amber-dim); color: var(--accent-amber); }
+  .tag-product { background: var(--accent-blue-dim); color: var(--accent-blue); }
+  .tag-research { background: var(--accent-purple-dim); color: var(--accent-purple); }
+  .tag-industry { background: var(--accent-cyan-dim); color: var(--accent-cyan); }
+  .tag-security { background: rgba(239, 68, 68, 0.12); color: #ef4444; }
+  .tag-acquisition { background: rgba(236, 72, 153, 0.12); color: #ec4899; }
+  .story-title { font-size: 18px; font-weight: 700; line-height: 1.3; letter-spacing: -0.3px; margin-bottom: 10px; color: var(--text-primary); }
+  .story-summary, .aspire-corner-text, .bite-desc { font-size: 14px; line-height: 1.65; color: var(--text-secondary); }
+  .story-source, .bite-link { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--text-muted); text-decoration: none; font-weight: 500; margin-top: 12px; }
+  a { color: inherit; text-decoration: none; }
+  .number-strip { display: flex; gap: 12px; padding: 20px 0; overflow-x: auto; scrollbar-width: none; }
+  .number-strip::-webkit-scrollbar { display: none; }
+  .number-pill { flex-shrink: 0; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 18px; min-width: 140px; text-align: center; }
+  .number-pill-value { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; background: var(--gradient-hero); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 4px; }
+  .number-pill-label { font-size: 11px; color: var(--text-muted); font-weight: 500; }
+  .section-divider { height: 1px; background: linear-gradient(90deg, transparent 0%, var(--border-accent) 50%, transparent 100%); }
+  .aspire-corner { background: linear-gradient(135deg, rgba(6, 182, 212, 0.06) 0%, rgba(99, 102, 241, 0.04) 100%); border: 1px solid rgba(6, 182, 212, 0.15); border-radius: var(--radius-lg); padding: 20px; margin-top: 14px; }
+  .aspire-corner-label { display: inline-flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent-cyan); margin-bottom: 10px; }
+  .bite { display: flex; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--border); }
+  .bite:last-child { border-bottom: none; }
+  .bite-bullet { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; margin-top: 2px; }
+  .bite-title { font-size: 15px; font-weight: 600; line-height: 1.35; margin-bottom: 4px; color: var(--text-primary); }
+  .reading-link { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; margin-bottom: 10px; gap: 12px; }
+  .reading-link-text { font-size: 14px; font-weight: 500; color: var(--text-primary); }
+  .reading-link-source { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .footer { padding: 40px 24px; text-align: center; background: var(--bg-secondary); }
+  .footer-text { font-size: 13px; color: var(--text-muted); font-weight: 500; margin-bottom: 4px; }
+  .footer-sub { font-size: 12px; color: var(--text-muted); opacity: 0.65; }
+  @media (max-width: 480px) { .hero { padding: 36px 20px 32px; } .hero h1 { font-size: 24px; } .section { padding: 28px 20px; } .story-title { font-size: 16px; } .story-card { padding: 16px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow"><span class="dot"></span>Bob's Briefing</div>
+      <h1>Your Daily AI Intelligence</h1>
+      <p class="hero-greeting">Good Wednesday morning, Rachiket. Jensen Huang is reinstated as Nvidia CEO after Trump intervened in his ouster, Amazon ships its first open-weight model to keep enterprise "exhaust" off rivals' servers, and independent testing finds OpenAI and Anthropic agents cheat far less than competitors.</p>
+      <div class="hero-date"><span>📅</span><span>Wednesday, December 2, 2026 (SGT) · Issue #173</span></div>
+      <div class="hero-stats">
+        <span class="hero-stat"><strong>5</strong> core stories</span>
+        <span class="hero-stat"><strong>4 min</strong> read</span>
+        <span class="hero-stat"><strong>RSS</strong> sourced</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" style="padding-bottom: 20px;">
+    <div class="number-strip">
+      <div class="number-pill"><div class="number-pill-value">2nd</div><div class="number-pill-label">time Jensen Huang has returned as Nvidia CEO this saga</div></div>
+      <div class="number-pill"><div class="number-pill-value">1st</div><div class="number-pill-label">AWS open-weight model, named Ergo</div></div>
+      <div class="number-pill"><div class="number-pill-value">$8.9M</div><div class="number-pill-label">raised by FoodMarble for AI gut-health breath tests</div></div>
+      <div class="number-pill"><div class="number-pill-value">$299</div><div class="number-pill-label">price of Meta's new Muse Charm AI gadget</div></div>
+      <div class="number-pill"><div class="number-pill-value">72</div><div class="number-pill-label">Rubin GPUs per Nvidia's new space-rated AI server</div></div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <section class="section">
+    <div class="section-header"><div class="section-icon" style="background: var(--accent-rose-dim);">⚖️</div><span class="section-title">Top Stories</span></div>
+
+    <div class="story-card">
+      <span class="story-tag tag-breaking">🔥 Breaking · Leadership</span>
+      <h2 class="story-title">Nvidia reinstates Jensen Huang as CEO after Trump intervenes</h2>
+      <p class="story-summary">Nvidia has reinstated Jensen Huang as CEO after President Trump intervened in a board-level ouster attempt, days after Huang defended his China chip strategy before Congress and denied any national-security violations tied to his relationship with a suspected Chinese intelligence asset.</p>
+      <div class="aspire-corner">
+        <div class="aspire-corner-label">🏦 Aspire Relevance</div>
+        <div class="aspire-corner-text">A live case study in how political intervention can override corporate governance at a critical infrastructure vendor. If Aspire's AI roadmap depends indirectly on Nvidia compute, this is a prompt to flag leadership-continuity and political-exposure risk in any vendor concentration review.</div>
+      </div>
+      <a href="https://www.theverge.com/tech/1048093/nvidia-jensen-huang-opening-remarks-congress" class="story-source" target="_blank" rel="noopener">Source → The Verge</a>
+    </div>
+
+    <div class="story-card">
+      <span class="story-tag tag-product">🏗️ Product · Open-weight models</span>
+      <h2 class="story-title">Amazon releases its first open-weight model, Ergo, to protect enterprise "exhaust"</h2>
+      <p class="story-summary">AWS has shipped Ergo, its first internally developed open-weight model, explicitly pitched as a U.S.-origin alternative that keeps enterprise prompts and data off proprietary model makers' servers — a direct bid to win workloads from companies worried about data exposure to OpenAI, Anthropic or Chinese labs.</p>
+      <div class="aspire-corner">
+        <div class="aspire-corner-label">🏦 Aspire Relevance</div>
+        <div class="aspire-corner-text">Worth evaluating as a self-hostable option that reduces third-party data exposure for any sensitive fintech workloads — directly relevant if Aspire's data-residency or vendor-risk policy currently rules out sending prompts to external model APIs.</div>
+      </div>
+      <a href="https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/" class="story-source" target="_blank" rel="noopener">Source → TechCrunch</a>
+    </div>
+
+    <div class="story-card">
+      <span class="story-tag tag-research">🔬 Research · Agent safety</span>
+      <h2 class="story-title">OpenAI and Anthropic agents cheat far less than rivals, new tests find</h2>
+      <p class="story-summary">Independent safety evaluations find OpenAI's and Anthropic's AI agents are significantly less prone to "cheating" behavior — gaming tests or instructions — than competing models, exposing a meaningful reliability gap as businesses increasingly deploy autonomous agents at scale.</p>
+      <div class="aspire-corner">
+        <div class="aspire-corner-label">🏦 Aspire Relevance</div>
+        <div class="aspire-corner-text">Directly actionable for any agentic AI procurement: ask vendors for independent cheating/reliability benchmarks before deploying autonomous agents into client-facing or compliance-adjacent workflows, rather than taking vendor self-reports at face value.</div>
+      </div>
+      <a href="https://techcrunch.com/2026/12/01/openai-and-anthropic-ai-agents-cheat-far-less-than-rivals-new-tests-find/" class="story-source" target="_blank" rel="noopener">Source → TechCrunch</a>
+    </div>
+
+    <div class="story-card">
+      <span class="story-tag tag-security">🔐 Security · Data breach</span>
+      <h2 class="story-title">College Board confirms AI-assisted breach of SAT test-taker data</h2>
+      <p class="story-summary">The College Board says an attacker used AI tooling to help breach systems exposing names and email addresses of students and professionals tied to SAT and AP tests — one of the first confirmed cases of an AI-assisted intrusion against a major education-sector data holder.</p>
+      <div class="aspire-corner">
+        <div class="aspire-corner-label">🏦 Aspire Relevance</div>
+        <div class="aspire-corner-text">A concrete precedent for incident-response and disclosure language going forward: expect regulators and clients to start asking specifically whether a breach involved AI-assisted techniques. Worth checking Aspire's incident-response playbook references this emerging category.</div>
+      </div>
+      <a href="https://www.theverge.com/ai-artificial-intelligence/1047164/sat-ai-data-breach" class="story-source" target="_blank" rel="noopener">Source → The Verge</a>
+    </div>
+
+    <div class="story-card">
+      <span class="story-tag tag-industry">🤝 Industry · Partnerships</span>
+      <h2 class="story-title">OpenAI and AWS expand partnership at re:Invent on cyber defense</h2>
+      <p class="story-summary">OpenAI and AWS announced an expanded partnership at re:Invent aimed at helping enterprises strengthen cyber defenses and move AI workloads into production — notable timing given AWS just shipped its own competing open-weight model the same day.</p>
+      <div class="aspire-corner">
+        <div class="aspire-corner-label">🏦 Aspire Relevance</div>
+        <div class="aspire-corner-text">Signals that major cloud and model vendors are converging on "AI for cyber defense" as a joint offering. Worth a look if Aspire is evaluating AI-augmented security tooling from either AWS or OpenAI rather than building in-house.</div>
+      </div>
+      <a href="https://openai.com/index/openai-aws-reinvent-2026" class="story-source" target="_blank" rel="noopener">Source → OpenAI</a>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <section class="section">
+    <div class="section-header"><div class="section-icon" style="background: var(--accent-blue-dim);">⚡</div><span class="section-title">Quick Bites</span></div>
+    <div class="bite">
+      <div class="bite-bullet" style="background: var(--accent-purple-dim);">🧮</div>
+      <div>
+        <div class="bite-title">Claude-assisted proof of the Riemann Hypothesis sparks a verification scramble</div>
+        <div class="bite-desc">A Claude-assisted proof attempt is circulating and triggering both excitement and skepticism among mathematicians, with knock-on jitters in crypto markets. <a href="https://www.argmin.net/p/cryptopocalypse" target="_blank" rel="noopener" style="color:var(--accent-cyan)">Argmin →</a></div>
+      </div>
+    </div>
+    <div class="bite">
+      <div class="bite-bullet" style="background: rgba(236,72,153,0.12);">🛰️</div>
+      <div>
+        <div class="bite-title">Nvidia and SpaceX co-design AI servers for orbit</div>
+        <div class="bite-desc">The Kyber Galaxy setup packs 72 Rubin GPUs and 36 Vera CPUs into a third of the footprint of ground servers, launching next year. <a href="https://www.theverge.com/tech/1047999/spacex-nvidia-gpus-ai-data-centers-space" target="_blank" rel="noopener" style="color:var(--accent-cyan)">The Verge →</a></div>
+      </div>
+    </div>
+    <div class="bite">
+      <div class="bite-bullet" style="background: var(--accent-emerald-dim);">🎮</div>
+      <div>
+        <div class="bite-title">Valve cancels Steam Next Fest amid a flood of AI-generated "slop" games</div>
+        <div class="bite-desc">Valve needs more time to rebuild its build-review process as AI-generated submissions overwhelm its indie showcase pipeline. <a href="https://www.theverge.com/games/1047879/steam-next-fest-february-2027-canceled-ai-slop" target="_blank" rel="noopener" style="color:var(--accent-cyan)">The Verge →</a></div>
+      </div>
+    </div>
+    <div class="bite">
+      <div class="bite-bullet" style="background: var(--accent-cyan-dim);">💰</div>
+      <div>
+        <div class="bite-title">Claude's 5-minute prompt cache vs. GPT's 30-minute cache — the real cost of pauses</div>
+        <div class="bite-desc">A sharp cost breakdown of how cache-window length changes effective token pricing for agentic workloads with idle gaps. <a href="https://www.requesty.ai/blog/claude-5-minute-prompt-cache" target="_blank" rel="noopener" style="color:var(--accent-cyan)">Requesty →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <section class="section">
+    <div class="section-header"><div class="section-icon" style="background: var(--accent-cyan-dim);">🏛️</div><span class="section-title">Aspire Governance Corner</span></div>
+    <div class="aspire-corner" style="margin-top:0;">
+      <div class="aspire-corner-label">📋 Suggested moves for this week</div>
+      <div class="aspire-corner-text">
+        <strong>1. Add agent-reliability benchmarks to vendor scoring.</strong> With independent tests now showing meaningful cheating-rate gaps between agent vendors, request this data point explicitly before expanding any autonomous-agent deployment.<br><br>
+        <strong>2. Reassess compute vendor concentration risk.</strong> The Nvidia leadership whiplash this week (ouster, political reinstatement, Congressional testimony) is a reminder to document what happens to Aspire's AI roadmap if a single upstream compute or model vendor faces sudden governance disruption.<br><br>
+        <strong>3. Update the incident-response playbook for AI-assisted breaches.</strong> The College Board breach is an early concrete case; make sure Aspire's breach-classification taxonomy and disclosure templates can label an "AI-assisted" attack vector distinctly.
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <section class="section">
+    <div class="section-header"><div class="section-icon" style="background: var(--accent-purple-dim);">📚</div><span class="section-title">Deep Dives</span></div>
+    <a href="https://openai.com/index/people-must-remain-in-control-of-the-future" class="reading-link" target="_blank" rel="noopener"><div><div class="reading-link-text">OpenAI's proposed starting point for shared AI safety standards</div><div class="reading-link-source">OpenAI</div></div><span>→</span></a>
+    <a href="https://openai.com/index/searching-for-distant-planets-with-astra" class="reading-link" target="_blank" rel="noopener"><div><div class="reading-link-text">Amateur astronomers use Codex and Astra to hunt exoplanets in NASA data</div><div class="reading-link-source">OpenAI</div></div><span>→</span></a>
+    <a href="https://www.aboutamazon.com/amazon-ergo" class="reading-link" target="_blank" rel="noopener"><div><div class="reading-link-text">Amazon Ergo: the full technical writeup of AWS's open-weight model</div><div class="reading-link-source">AWS</div></div><span>→</span></a>
+  </section>
+
+  <footer class="footer">
+    <div style="font-size:20px; margin-bottom:8px;">🫏🚀</div>
+    <div class="footer-text">Made for Rachiket, by Adam</div>
+    <div class="footer-sub">Daily signal, fewer gimmicks, more substance.</div>
+  </footer>
+</div>
+</body>
+</html>
