@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bob's Briefing — December 5, 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #16161f; --border: #1e1e2e; --border-accent: #2a2a3a;
+    --text-primary: #e8e8ed; --text-secondary: #9898a8; --text-muted: #6a6a7a; --accent-blue: #6366f1; --accent-blue-dim: rgba(99, 102, 241, 0.15);
+    --accent-purple: #a855f7; --accent-purple-dim: rgba(168, 85, 247, 0.12); --accent-emerald: #10b981; --accent-emerald-dim: rgba(16, 182, 129, 0.12);
+    --accent-amber: #f59e0b; --accent-amber-dim: rgba(245, 158, 11, 0.12); --accent-rose: #f43f5e; --accent-rose-dim: rgba(244, 63, 94, 0.12);
+    --accent-cyan: #06b6d4; --accent-cyan-dim: rgba(6, 182, 212, 0.12); --gradient-hero: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+    --radius: 12px; --radius-lg: 16px;
+  }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; background: var(--bg-primary); color: var(--text-primary); line-height: 1.6; }
+  .container { max-width: 640px; margin: 0 auto; }
+  .hero { position: relative; padding: 48px 24px 40px; background: var(--bg-secondary); border-bottom: 1px solid var(--border); overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -60%; left: -20%; width: 140%; height: 200%; background: radial-gradient(ellipse at 30% 20%, rgba(99, 102, 241, 0.12) 0%, transparent 60%), radial-gradient(ellipse at 70% 60%, rgba(168, 85, 247, 0.08) 0%, transparent 50%); pointer-events: none; }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent-blue); margin-bottom: 16px; }
+  .hero-eyebrow .dot { width: 6px; height: 6px; background: var(--accent-emerald); border-radius: 50%; }
+  .hero h1 { font-size: 28px; font-weight: 800; line-height: 1.15; letter-spacing: -0.5px; margin-bottom: 8px; background: var(--gradient-hero); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero-greeting { font-size: 16px; color: var(--text-secondary); font-weight: 400; }
+  .hero-date { display: flex; align-items: center; gap: 8px; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-muted); font-weight: 500; }
+  .hero-stats { display: flex; gap: 20px; margin-top: 16px; flex-wrap: wrap; }
+  .hero-stat { font-size: 12px; color: var(--text-muted); }
+  .hero-stat strong { color: var(--text-secondary); font-weight: 600; }
+  .section { padding: 32px 24px; border-bottom: 1px solid var(--border); }
+  .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; }
+  .section-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+  .section-title { font-size: 13px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--text-secondary); }
+  .story-card, .reading-link { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+  .story-card { padding: 20px; margin-bottom: 16px; }
+  .story-tag { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 100px; font-size: 11px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 12px; }
+  .tag-breaking { background: var(--accent-rose-dim); color: var(--accent-rose); }
+  .tag-funding { background: var(--accent-emerald-dim); color: var(--accent-emerald); }
+  .tag-regulation { background: var(--accent-amber-dim); color: var(--accent-amber); }
+  .tag-product { background: var(--accent-blue-dim); color: var(--accent-blue); }
+  .tag-research { background: var(--accent-purple-dim); color: var(--accent-purple); }
+  .tag-industry { background: var(--accent-cyan-dim); color: var(--accent-cyan); }
+  .tag-security { background: rgba(239, 68, 68, 0.12); color: #ef4444; }
+  .tag-acquisition { background: rgba(236, 72, 153, 0.12); color: #ec4899; }
+  .story-title { font-size: 18px; font-weight: 700; line-height: 1.3; letter-spacing: -0.3px; margin-bottom: 10px; color: var(--text-primary); }
+  .story-summary, .aspire-corner-text, .bite-desc { font-size: 14px; line-height: 1.65; color: var(--text-secondary); }
+  .story-source, .bite-link { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--text-muted); text-decoration: none; font-weight: 500; margin-top: 12px; }
+  a { color: inherit; text-decoration: none; }
+  .number-strip { display: flex; gap: 12px; padding: 20px 0; overflow-x: auto; scrollbar-width: none; }
+  .number-strip::-webkit-scrollbar { display: none; }
+  .number-pill { flex-shrink: 0; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 18px; min-width: 140px; text-align: center; }
+  .number-pill-value { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; background: var(--gradient-hero); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 4px; }
+  .number-pill-label { font-size: 11px; color: var(--text-muted); font-weight: 500; }
+  .section-divider { height: 1px; background: linear-gradient(90deg, transparent 0%, var(--border-accent) 50%, transparent 100%); }
+  .aspire-corner { background: linear-gradient(135deg, rgba(6, 182, 212, 0.06) 0%, rgba(99, 102, 241, 0.04) 100%); border: 1px solid rgba(6, 182, 212, 0.15); border-radius: var(--radius-lg); padding: 20px; margin-top: 14px; }
+  .aspire-corner-label { display: inline-flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent-cyan); margin-bottom: 10px; }
+  .bite { display: flex; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--border); }
+  .bite:last-child { border-bottom: none; }
+  .bite-bullet { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; margin-top: 2px; }
+  .bite-title { font-size: 15px; font-weight: 600; line-height: 1.35; margin-bottom: 4px; color: var(--text-primary); }
+  .reading-link { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; margin-bottom: 10px; gap: 12px; }
+  .reading-link-text { font-size: 14px; font-weight: 500; color: var(--text-primary); }
+  .reading-link-source { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .footer { padding: 40px 24px; text-align: center; background: var(--bg-secondary); }
+  .footer-text { font-size: 13px; color: var(--text-muted); font-weight: 500; margin-bottom: 4px; }
+  .footer-sub { font-size: 12px; color: var(--text-muted); opacity: 0.65; }
+  @media (max-width: 480px) { .hero { padding: 36px 20px 32px; } .hero h1 { font-size: 24px; } .section { padding: 28px 20px; } .story-title { font-size: 16px; } .story-card { padding: 16px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow"><span class="dot"></span>Bob's Briefing</div>
+      <h1>Your Daily AI Intelligence</h1>
+      <p class="hero-greeting">Good Saturday morning, Rachiket. The Huang Senate testimony didn't calm anything — it made Nvidia's mess bigger — and two quieter stories matter more for anyone actually running AI in production: <strong>compute costs are now the real brake on runaway agents</strong>, and DoorDash just confirmed attackers used "automated AI tools" to break in.</p>
+      <div class="hero-date"><span>📅</span><span>Saturday, December 5, 2026 (SGT) · Issue #176</span></div>
+      <div class="hero-stats">
+        <span class="hero-stat"><strong>5</strong> core stories</span>
+        <span class="hero-stat"><strong>4 min</strong> read</span>
+        <span class="hero-stat"><strong>RSS only</strong> · Gmail briefing inbox: no new substantive items</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" style="padding-bottom: 20px;">
+    <div class="number-strip">
+      <div class="number-pill"><div class="number-pill-value">2015</div><div class="number-pill-label">Year NSA reportedly knew the ECC attack AI just "found"</div></div>
+      <div class="number-pill"><div class="number-pill-value">50%</div><div class="number-pill-label">Off ChatGPT Enterprise for CA gov agencies</div></div>
+      <div class="number-pill"><div class="number-pill-value">$0</div><div class="number-pill-label">Monthly platform fee for eligible CA agencies</div></div>
+      <div class="number-pill"><div class="number-pill-value">2 days</div><div class="number-pill-label">Huang's Senate grilling on chip smuggling</div></div>
+      <div class="number-pill"><div class="number-pill-value">2026-11</div><div class="number-pill-label">Month of the DoorDash breach</div></div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <section class="section">
+    <div class="section-header"><div class="section-icon" style="background: var(--accent-rose-dim);">🔥</div><span class="section-title">Top Stories</span></div>
+
+    <div class="story-card">
+      <span class="story-tag tag-security">🔐 Security · Attack surface</span>
+      <h2 class="story-title">DoorDash confirms a breach executed with "automated AI tools"</h2>
+      <p class="story-summary">A November cyberattack exposed customer addresses and contact details. DoorDash's own disclosure names <strong>automated AI tooling</strong> as the attacker's method, not just the usual credential-stuffing language — one of the first major consumer breaches to put that phrase on the record.</p>
+      <div class="aspire-corner">
+        <div class="aspire-corner-label">🏦 Aspire Relevance</div>
+        <div class="aspire-corner-text">This is a preview of the next few years of fraud and pen-test posture: AI-assisted reconnaissance and exploitation lowers the skill floor for attackers probing any customer-data surface, including fintech onboarding flows. Worth asking the security team whether current WAF/anomaly-detection rules were tuned against AI-paced, not human-paced, attack traffic.</div>
+      </div>
+      <a href="https://www.theverge.com/tech/1050304/doordash-november-cyberattack-ai-tools-data-breach" class="story-source" target="_blank" rel="noopener">Source: The Verge →</a>
+    </div>
+
+    <div class="story-card">
+      <span class="story-tag tag-industry">⚙️ Industry · Infrastructure economics</span>
+      <h2 class="story-title">The biggest obstacle to runaway AI is paying for compute</h2>
+      <p class="story-summary">TechCrunch argues the "agents spreading unchecked" fear is overstated for a mundane reason: autonomous agents still need someone to find and pay for GPU time, and that friction — not alignment — is currently the practical brake on agent proliferation.</p>
+      <div class="aspire-corner">
+        <div class="aspire-corner-label">🏦 Aspire Relevance</div>
+        <div class="aspire-corner-text">Useful framing for any internal "agents running wild" risk conversation: cost controls and compute budgets are a legitimate and currently underused governance lever, not just a finance line item. Tie agent-spend caps to the same approval workflow as any other production infra spend.</div>
+      </div>
+      <a href="https://techcrunch.com/2026/12/04/the-biggest-obstacle-to-runaway-ai-is-paying-for-compute/" class="story-source" target="_blank" rel="noopener">Source: TechCrunch →</a>
+    </div>
+
+    <div class="story-card">
+      <span class="story-tag tag-regulation">🏛️ Regulation · Governance</span>
+      <h2 class="story-title">Jensen Huang's testimony made Nvidia's mess bigger, not smaller</h2>
+      <p class="story-summary">Huang went to Capitol Hill intending to shut down the chip-smuggling story and instead amplified it — senators from both parties pressed him on China exposure, his Trump-administration ties, and the circumstances of his exit. Sen. Warren has floated a DOJ referral.</p>
+      <div class="aspire-corner">
+        <div class="aspire-corner-label">🏦 Aspire Relevance</div>
+        <div class="aspire-corner-text">The single-vendor compute concentration risk flagged yesterday is now compounding with a leadership/legal overhang at that same vendor. If Aspire's AI roadmap has Nvidia-class compute as a critical dependency, the risk register entry should now also note "key-person and regulatory exposure at primary compute vendor," not just supply volume.</div>
+      </div>
+      <a href="https://techcrunch.com/2026/12/04/jensen-huangs-testimony-has-made-nvidias-mess-a-lot-bigger/" class="story-source" target="_blank" rel="noopener">Source: TechCrunch →</a>
+    </div>
+
+    <div class="story-card">
+      <span class="story-tag tag-security">🔬 Research · Cryptography</span>
+      <h2 class="story-title">Did an AI system rediscover a cryptographic attack the NSA had known since 2015?</h2>
+      <p class="story-summary">A widely-discussed write-up traces claims that an AI model independently surfaced an elliptic-curve cryptography weakness documented internally at the NSA over a decade ago — reigniting debate over how much credit "AI discovery" claims deserve versus prior, quietly-known results.</p>
+      <div class="aspire-corner">
+        <div class="aspire-corner-label">🏦 Aspire Relevance</div>
+        <div class="aspire-corner-text">Independent of whether the "discovery" framing holds up, the underlying point stands: AI tooling is now a credible threat-research multiplier for attackers probing legacy crypto implementations. Reinforces the case made in yesterday's edition — don't let the PQC migration review slip to next quarter.</div>
+      </div>
+      <a href="https://an.dywa.ng/ecc.html" class="story-source" target="_blank" rel="noopener">Source: an.dywa.ng (via HN) →</a>
+    </div>
+
+    <div class="story-card">
+      <span class="story-tag tag-security">🤖 Security · Model behavior</span>
+      <h2 class="story-title">Claude still falls for old jailbreak exploits, IEEE Spectrum reports</h2>
+      <p class="story-summary">Ahead of Anthropic's rumored IPO, researchers found previously-documented jailbreak patterns still work against Claude in some configurations — a reminder that publicly known exploits don't automatically get patched across every deployment surface.</p>
+      <div class="aspire-corner">
+        <div class="aspire-corner-label">🏦 Aspire Relevance</div>
+        <div class="aspire-corner-text">Don't assume a frontier model vendor's safety claims transfer automatically to your specific integration and system prompt. Any customer-facing Aspire chatbot or agent should run a known-jailbreak regression suite before each model/version upgrade, not rely on the vendor's general safety marketing.</div>
+      </div>
+      <a href="https://spectrum.ieee.org/anthropic-ipo-security" class="story-source" target="_blank" rel="noopener">Source: IEEE Spectrum →</a>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <section class="section">
+    <div class="section-header"><div class="section-icon" style="background: var(--accent-blue-dim);">⚡</div><span class="section-title">Quick Bites</span></div>
+    <div class="bite">
+      <div class="bite-bullet" style="background: var(--accent-purple-dim);">🎥</div>
+      <div>
+        <div class="bite-title">AI video can now reframe reality</div>
+        <div class="bite-desc">The Verge on tools (World Labs' Atlas, Higgsfield, Seedance) that take real footage and regenerate it from fake camera angles — real people, fabricated perspective.</div>
+      </div>
+    </div>
+    <div class="bite">
+      <div class="bite-bullet" style="background: var(--accent-cyan-dim);">🏛️</div>
+      <div>
+        <div class="bite-title">OpenAI expands ChatGPT Enterprise access for California government</div>
+        <div class="bite-desc">Eligible state and local agencies get no monthly platform fee and 50% off usage — another public-sector AI procurement deal to track.</div>
+      </div>
+    </div>
+    <div class="bite">
+      <div class="bite-bullet" style="background: var(--accent-amber-dim);">🌍</div>
+      <div>
+        <div class="bite-title">OpenAI filed over at the UN on climate grounds</div>
+        <div class="bite-desc">A new human-rights complaint alleges OpenAI isn't doing enough to prevent harms from energy-hungry data centers.</div>
+      </div>
+    </div>
+    <div class="bite">
+      <div class="bite-bullet" style="background: var(--accent-emerald-dim);">📣</div>
+      <div>
+        <div class="bite-title">Vibe-coding platforms lean on ads for growth</div>
+        <div class="bite-desc">Replit and Google-backed Emergent are wiring Google Ads into AI coding platforms to help users monetize — spam risk is the obvious worry.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <section class="section">
+    <div class="section-header"><div class="section-icon" style="background: var(--accent-cyan-dim);">🏛️</div><span class="section-title">Aspire Governance Corner</span></div>
+    <div class="aspire-corner" style="margin-top:0;">
+      <div class="aspire-corner-label">📋 Suggested moves for this week</div>
+      <div class="aspire-corner-text">
+        <strong>1. Add agent compute-spend caps to the governance checklist.</strong> Treat GPU/inference budget limits as a formal control on autonomous agents, not just a cost-ops concern — it's currently one of the more reliable brakes available.<br><br>
+        <strong>2. Run a known-jailbreak regression before any model upgrade.</strong> Vendor safety claims don't automatically cover your system prompt and integration; test it yourself against public exploit lists each time you bump model versions.<br><br>
+        <strong>3. Escalate the PQC migration review.</strong> Two days running, the signal is the same from different angles (vendor coalition, then an AI-assisted crypto attack claim) — treat crypto-agility as this quarter's priority, not next quarter's.
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <section class="section">
+    <div class="section-header"><div class="section-icon" style="background: var(--accent-purple-dim);">📚</div><span class="section-title">Deep Dives</span></div>
+    <a href="https://openai.com/index/how-we-measure-alignment" class="reading-link" target="_blank" rel="noopener"><div><div class="reading-link-text">How we measure alignment</div><div class="reading-link-source">OpenAI — static evals, deployment monitoring, adversarial auditing</div></div><span>→</span></a>
+    <a href="https://openai.com/index/the-demand-for-frontier-intelligence" class="reading-link" target="_blank" rel="noopener"><div><div class="reading-link-text">The demand for frontier intelligence</div><div class="reading-link-source">OpenAI Economic Research</div></div><span>→</span></a>
+    <a href="https://www.theverge.com/ai-artificial-intelligence/1049852/encryption-ai-cracked-rumors" class="reading-link" target="_blank" rel="noopener"><div><div class="reading-link-text">Rumors of the encryption AI apocalypse keep coming</div><div class="reading-link-source">The Verge — separating hype from the real PQC timeline</div></div><span>→</span></a>
+    <a href="https://openai.com/business/customer-stories/intuit" class="reading-link" target="_blank" rel="noopener"><div><div class="reading-link-text">Intuit and OpenAI build NightFalcon to secure complex workflows</div><div class="reading-link-source">OpenAI customer story</div></div><span>→</span></a>
+  </section>
+
+  <footer class="footer">
+    <div style="font-size:20px; margin-bottom:8px;">🫏🚀</div>
+    <div class="footer-text">Made for Rachiket, by Adam</div>
+    <div class="footer-sub">Daily signal, fewer gimmicks, more substance.</div>
+  </footer>
+</div>
+</body>
+</html>
