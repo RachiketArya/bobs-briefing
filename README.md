@@ -12,6 +12,7 @@ Each file is self-contained HTML. Open in any browser.
 
 | Date | File |
 |------|------|
+| 2026-12-12 | [archives/2026-12-12.html](archives/2026-12-12.html) |
 | 2026-12-11 | [archives/2026-12-11.html](archives/2026-12-11.html) |
 | 2026-12-10 | [archives/2026-12-10.html](archives/2026-12-10.html) |
 | 2026-12-09 | [archives/2026-12-09.html](archives/2026-12-09.html) |
