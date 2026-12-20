@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bob's Briefing — December 21, 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg-primary: #0a0a0f; --bg-secondary: #12121a; --bg-card: #16161f; --border: #1e1e2e; --border-accent: #2a2a3a;
+    --text-primary: #e8e8ed; --text-secondary: #9898a8; --text-muted: #6a6a7a; --accent-blue: #6366f1; --accent-blue-dim: rgba(99, 102, 241, 0.15);
+    --accent-purple: #a855f7; --accent-purple-dim: rgba(168, 85, 247, 0.12); --accent-emerald: #10b981; --accent-emerald-dim: rgba(16, 182, 129, 0.12);
+    --accent-amber: #f59e0b; --accent-amber-dim: rgba(245, 158, 11, 0.12); --accent-rose: #f43f5e; --accent-rose-dim: rgba(244, 63, 94, 0.12);
+    --accent-cyan: #06b6d4; --accent-cyan-dim: rgba(6, 182, 212, 0.12); --gradient-hero: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+    --radius: 12px; --radius-lg: 16px;
+  }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; background: var(--bg-primary); color: var(--text-primary); line-height: 1.6; }
+  .container { max-width: 640px; margin: 0 auto; }
+  .hero { position: relative; padding: 48px 24px 40px; background: var(--bg-secondary); border-bottom: 1px solid var(--border); overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -60%; left: -20%; width: 140%; height: 200%; background: radial-gradient(ellipse at 30% 20%, rgba(99, 102, 241, 0.12) 0%, transparent 60%), radial-gradient(ellipse at 70% 60%, rgba(168, 85, 247, 0.08) 0%, transparent 50%); pointer-events: none; }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent-blue); margin-bottom: 16px; }
+  .hero-eyebrow .dot { width: 6px; height: 6px; background: var(--accent-emerald); border-radius: 50%; }
+  .hero h1 { font-size: 28px; font-weight: 800; line-height: 1.15; letter-spacing: -0.5px; margin-bottom: 8px; background: var(--gradient-hero); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero-greeting { font-size: 16px; color: var(--text-secondary); font-weight: 400; }
+  .hero-date { display: flex; align-items: center; gap: 8px; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-muted); font-weight: 500; }
+  .hero-stats { display: flex; gap: 20px; margin-top: 16px; flex-wrap: wrap; }
+  .hero-stat { font-size: 12px; color: var(--text-muted); }
+  .hero-stat strong { color: var(--text-secondary); font-weight: 600; }
+  .section { padding: 32px 24px; border-bottom: 1px solid var(--border); }
+  .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; }
+  .section-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+  .section-title { font-size: 13px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--text-secondary); }
+  .story-card, .reading-link { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+  .story-card { padding: 20px; margin-bottom: 16px; }
+  .story-tag { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 100px; font-size: 11px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 12px; }
+  .tag-breaking { background: var(--accent-rose-dim); color: var(--accent-rose); }
+  .tag-funding { background: var(--accent-emerald-dim); color: var(--accent-emerald); }
+  .tag-regulation { background: var(--accent-amber-dim); color: var(--accent-amber); }
+  .tag-product { background: var(--accent-blue-dim); color: var(--accent-blue); }
+  .tag-research { background: var(--accent-purple-dim); color: var(--accent-purple); }
+  .tag-industry { background: var(--accent-cyan-dim); color: var(--accent-cyan); }
+  .tag-security { background: rgba(239, 68, 68, 0.12); color: #ef4444; }
+  .tag-acquisition { background: rgba(236, 72, 153, 0.12); color: #ec4899; }
+  .story-title { font-size: 18px; font-weight: 700; line-height: 1.3; letter-spacing: -0.3px; margin-bottom: 10px; color: var(--text-primary); }
+  .story-summary, .aspire-corner-text, .bite-desc { font-size: 14px; line-height: 1.65; color: var(--text-secondary); }
+  .story-source, .bite-link { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--text-muted); text-decoration: none; font-weight: 500; margin-top: 12px; }
+  a { color: inherit; text-decoration: none; }
+  .number-strip { display: flex; gap: 12px; padding: 20px 0; overflow-x: auto; scrollbar-width: none; }
+  .number-strip::-webkit-scrollbar { display: none; }
+  .number-pill { flex-shrink: 0; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 18px; min-width: 140px; text-align: center; }
+  .number-pill-value { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; background: var(--gradient-hero); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 4px; }
+  .number-pill-label { font-size: 11px; color: var(--text-muted); font-weight: 500; }
+  .section-divider { height: 1px; background: linear-gradient(90deg, transparent 0%, var(--border-accent) 50%, transparent 100%); }
+  .aspire-corner { background: linear-gradient(135deg, rgba(6, 182, 212, 0.06) 0%, rgba(99, 102, 241, 0.04) 100%); border: 1px solid rgba(6, 182, 212, 0.15); border-radius: var(--radius-lg); padding: 20px; margin-top: 14px; }
+  .aspire-corner-label { display: inline-flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent-cyan); margin-bottom: 10px; }
+  .bite { display: flex; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--border); }
+  .bite:last-child { border-bottom: none; }
+  .bite-bullet { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; margin-top: 2px; }
+  .bite-title { font-size: 15px; font-weight: 600; line-height: 1.35; margin-bottom: 4px; color: var(--text-primary); }
+  .reading-link { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; margin-bottom: 10px; gap: 12px; }
+  .reading-link-text { font-size: 14px; font-weight: 500; color: var(--text-primary); }
+  .reading-link-source { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .footer { padding: 40px 24px; text-align: center; background: var(--bg-secondary); }
+  .footer-text { font-size: 13px; color: var(--text-muted); font-weight: 500; margin-bottom: 4px; }
+  .footer-sub { font-size: 12px; color: var(--text-muted); opacity: 0.65; }
+  @media (max-width: 480px) { .hero { padding: 36px 20px 32px; } .hero h1 { font-size: 24px; } .section { padding: 28px 20px; } .story-title { font-size: 16px; } .story-card { padding: 16px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow"><span class="dot"></span>Bob's Briefing</div>
+      <h1>Your Daily AI Intelligence</h1>
+      <p class="hero-greeting">Good Monday morning, Rachiket. Math gets a scalp, antitrust gets teeth on "reverse acquihires," and Anthropic's own restraint is now <strong>being read as a competitive weapon</strong>, not a safety gesture.</p>
+      <div class="hero-date"><span>📅</span><span>Monday, December 21, 2026 (SGT) · Issue #192</span></div>
+      <div class="hero-stats">
+        <span class="hero-stat"><strong>5</strong> core stories</span>
+        <span class="hero-stat"><strong>4 min</strong> read</span>
+        <span class="hero-stat"><strong>RSS</strong> sourced</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" style="padding-bottom: 20px;">
+    <div class="number-strip">
+      <div class="number-pill"><div class="number-pill-value">1.2</div><div class="number-pill-label">GPT-Live version, now full-duplex video</div></div>
+      <div class="number-pill"><div class="number-pill-value">20%</div><div class="number-pill-label">more acted-on bug findings, GPT-6 vs 5.5</div></div>
+      <div class="number-pill"><div class="number-pill-value">1.5x</div><div class="number-pill-label">faster code reviews, Qodo on GPT-5.6</div></div>
+      <div class="number-pill"><div class="number-pill-value">2</div><div class="number-pill-label">agencies (FTC+DOJ) targeting reverse acquihires</div></div>
+      <div class="number-pill"><div class="number-pill-value">1</div><div class="number-pill-label">Millennium Prize problem OpenAI claims solved</div></div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <section class="section">
+    <div class="section-header"><div class="section-icon" style="background: var(--accent-amber-dim);">🏛️</div><span class="section-title">Top Stories</span></div>
+
+    <div class="story-card">
+      <span class="story-tag tag-regulation">🏛️ Regulation · M&A</span>
+      <h2 class="story-title">FTC and DOJ put "reverse acquihires" on notice</h2>
+      <p class="story-summary">The agencies issued a joint policy statement saying deals that scoop up a startup's talent and tech — without a formal acquisition — still need to clear <strong>antitrust review</strong>. This is squarely aimed at the AI-era pattern of Big Tech "hiring" a lab's team and licensing its IP instead of buying the company outright.</p>
+      <div class="aspire-corner">
+        <div class="aspire-corner-label">🏦 Aspire Relevance</div>
+        <div class="aspire-corner-text">If Aspire ever structures or evaluates a vendor-talent acqui-hire (or is acquired via one), antitrust scrutiny is no longer avoidable by skipping a formal M&A filing. Any diligence on an AI vendor's ownership history should now ask explicitly how its last "talent deal" was structured.</div>
+      </div>
+      <a href="https://www.theverge.com/policy/1059671/ftc-doj-reverse-acquihires-antitrust" class="story-source" target="_blank" rel="noopener">The Verge →</a>
+    </div>
+
+    <div class="story-card">
+      <span class="story-tag tag-industry">🏭 Industry · Strategy</span>
+      <h2 class="story-title">Anthropic's safety restrictions are being read as a competitive move</h2>
+      <p class="story-summary">TechCrunch reports growing debate over whether Anthropic's restrictions on certain AI research uses are genuine safety policy or a way to "kneecap" rivals who rely more heavily on open experimentation. Anthropic's own line: <strong>"we expect this approach to be unpopular."</strong></p>
+      <div class="aspire-corner">
+        <div class="aspire-corner-label">🏦 Aspire Relevance</div>
+        <div class="aspire-corner-text">Vendor risk angle: when a model provider's usage policy shifts for stated "safety" reasons, assume it may also be a lever that changes with competitive pressure. Any AI vendor contract should have a clause addressing unilateral policy/usage-restriction changes, not just pricing changes.</div>
+      </div>
+      <a href="https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/" class="story-source" target="_blank" rel="noopener">TechCrunch →</a>
+    </div>
+
+    <div class="story-card">
+      <span class="story-tag tag-research">🔬 Research · Math</span>
+      <h2 class="story-title">OpenAI claims a second Millennium Prize problem solved</h2>
+      <p class="story-summary">OpenAI says it has made progress on another of the seven Millennium Prize mathematics problems, extending a string of claimed breakthroughs this year. Independent verification by the mathematics community is still pending — this is a claim, not yet a consensus result.</p>
+      <div class="aspire-corner">
+        <div class="aspire-corner-label">🏦 Aspire Relevance</div>
+        <div class="aspire-corner-text">Not directly operational, but a useful capability signal: frontier models are closing in on genuinely novel quantitative reasoning, not just retrieval. Worth re-testing internal model-eval assumptions for anything touching actuarial, risk, or quant-finance tooling over the next 6–12 months.</div>
+      </div>
+      <a href="https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem" class="story-source" target="_blank" rel="noopener">The Verge →</a>
+    </div>
+
+    <div class="story-card">
+      <span class="story-tag tag-security">🛡️ Security · Safety</span>
+      <h2 class="story-title">FAA whistleblower: AI rollout leaving air traffic controllers "confused and frustrated"</h2>
+      <p class="story-summary">A whistleblower says the FAA's "hasty integration" of its SMART AI tool has degraded, not improved, controller workflow at a safety-critical agency. A textbook case of deploying AI faster than the operating model and training could absorb it.</p>
+      <div class="aspire-corner">
+        <div class="aspire-corner-label">🏦 Aspire Relevance</div>
+        <div class="aspire-corner-text">Direct governance lesson: any AI rollout touching a regulated, high-stakes workflow (compliance checks, fraud decisions, client-facing advice) needs a staged rollout with a documented fallback — not a "go live and iterate" posture. This is the failure mode to point to when justifying slower, staged deployment internally.</div>
+      </div>
+      <a href="https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/" class="story-source" target="_blank" rel="noopener">TechCrunch →</a>
+    </div>
+
+    <div class="story-card">
+      <span class="story-tag tag-product">⚡ Product · Voice/Video AI</span>
+      <h2 class="story-title">ChatGPT's full-duplex "Skydive" voice mode comes to Windows</h2>
+      <p class="story-summary">OpenAI's Skydive — full-duplex video-plus-voice control for ChatGPT — launched on macOS last week and is now on Windows, with access extended to cheaper subscription tiers. It lets the assistant see what's shared on screen while listening and responding live.</p>
+      <div class="aspire-corner">
+        <div class="aspire-corner-label">🏦 Aspire Relevance</div>
+        <div class="aspire-corner-text">Real-time screen-aware voice assistants on cheap tiers raise the bar for client-support tooling expectations fast. Also a vendor-risk note: "can see your screen" assistants widen the data-exposure surface for any team that runs them on a work machine — worth a quick line in acceptable-use guidance.</div>
+      </div>
+      <a href="https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control" class="story-source" target="_blank" rel="noopener">The Verge →</a>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <section class="section">
+    <div class="section-header"><div class="section-icon" style="background: var(--accent-blue-dim);">⚡</div><span class="section-title">Quick Bites</span></div>
+    <div class="bite">
+      <div class="bite-bullet" style="background: var(--accent-purple-dim);">🧠</div>
+      <div>
+        <div class="bite-title">EFF launches a browser extension to strip AI summaries from search</div>
+        <div class="bite-desc">The digital-rights group is also pushing Google to add a native toggle to disable AI Overviews in search results entirely.</div>
+      </div>
+    </div>
+    <div class="bite">
+      <div class="bite-bullet" style="background: var(--accent-emerald-dim);">📈</div>
+      <div>
+        <div class="bite-title">OpenAI customer story: Qodo cuts code-review time 1.5x with GPT-5.6</div>
+        <div class="bite-desc">Also reports a 20% jump in acted-on bug findings moving from GPT-5.5 to GPT-6 — a concrete productivity data point for dev-tooling vendors.</div>
+      </div>
+    </div>
+    <div class="bite">
+      <div class="bite-bullet" style="background: var(--accent-cyan-dim);">🛠️</div>
+      <div>
+        <div class="bite-title">OpenAI details "Intelligent UI," a server-side compiler for ChatGPT's dynamic responses</div>
+        <div class="bite-desc">New response format plus client runtime and platform-native renderers — a sign chat UIs are moving toward generated, app-like surfaces rather than plain text.</div>
+      </div>
+    </div>
+    <div class="bite">
+      <div class="bite-bullet" style="background: var(--accent-amber-dim);">💰</div>
+      <div>
+        <div class="bite-title">a16z's Martin Casado remains the loudest "don't fear AI security apocalypse" voice in VC</div>
+        <div class="bite-desc">Worth tracking as a sentiment bellwether even where Aspire disagrees on risk posture — his portfolio bets signal where investor money expects AI-security spend to land next.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <section class="section">
+    <div class="section-header"><div class="section-icon" style="background: var(--accent-cyan-dim);">🏛️</div><span class="section-title">Aspire Governance Corner</span></div>
+    <div class="aspire-corner" style="margin-top:0;">
+      <div class="aspire-corner-label">📋 Suggested moves for this week</div>
+      <div class="aspire-corner-text">
+        <strong>1. Add a usage-policy-change clause to AI vendor contracts.</strong> The Anthropic story shows model providers can tighten or loosen usage terms unilaterally for reasons that are hard to verify externally; a contractual notice period protects Aspire from being caught mid-pivot.<br><br>
+        <strong>2. Stage any new AI rollout into a regulated workflow with an explicit fallback path.</strong> The FAA case is the reference point: "confused and frustrated" staff on a live safety-critical system is the exact failure to avoid before extending AI into fraud, KYC, or advisory workflows.<br><br>
+        <strong>3. Flag "talent-only" vendor deals for antitrust-aware diligence.</strong> With FTC/DOJ now watching reverse acquihires, any partnership that looks like hiring a team plus licensing their tech should get the same scrutiny as a formal acquisition.
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <section class="section">
+    <div class="section-header"><div class="section-icon" style="background: var(--accent-purple-dim);">📚</div><span class="section-title">Deep Dives</span></div>
+    <a href="https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review" class="reading-link" target="_blank" rel="noopener"><div><div class="reading-link-text">The year AI got better, and the backlash got worse</div><div class="reading-link-source">The Verge — 2026 year-end AI review</div></div><span>→</span></a>
+    <a href="https://sebastianraschka.com/blog/2026/mistral-5-architecture-notes.html" class="reading-link" target="_blank" rel="noopener"><div><div class="reading-link-text">Mistral 5: architecture notes</div><div class="reading-link-source">Sebastian Raschka — model internals deep dive</div></div><span>→</span></a>
+    <a href="https://openai.com/index/human-oversight-of-ai-research" class="reading-link" target="_blank" rel="noopener"><div><div class="reading-link-text">Staying in the loop: measuring human oversight of agent-mediated AI research</div><div class="reading-link-source">OpenAI — oversight of Codex-run experiments</div></div><span>→</span></a>
+  </section>
+
+  <footer class="footer">
+    <div style="font-size:20px; margin-bottom:8px;">🫏🚀</div>
+    <div class="footer-text">Made for Rachiket, by Adam</div>
+    <div class="footer-sub">Daily signal, fewer gimmicks, more substance.</div>
+  </footer>
+</div>
+</body>
+</html>
